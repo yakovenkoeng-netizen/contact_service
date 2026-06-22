@@ -1,0 +1,43 @@
+2026-06-22 05:29:45,736 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:29:47,493 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:29:54,599 | INFO | app.services.contact_service | Контакт ID 4 создан. Пользователь: Иван Иванов
+2026-06-22 05:29:54,599 | INFO | app.services.contact_service | Запускаем AI анализ для контакта ID 4...
+2026-06-22 05:29:55,140 | WARNING | app.services.contact_service | Real AI failed (UnicodeEncodeError): 'ascii' codec can't encode characters in position 10-12: ordinal not in range(128). Switching to DEMO mode.
+2026-06-22 05:29:55,140 | INFO | app.services.contact_service | [DEMO MODE] AI simulated response: 'Spam'
+2026-06-22 05:29:55,148 | INFO | app.services.contact_service | AI анализ завершен для ID 4. Категория: Spam
+2026-06-22 05:39:06,654 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:40:12,473 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:40:14,210 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:41:57,761 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:42:08,482 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:46:22,402 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:46:24,454 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:49:57,549 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 05:49:59,821 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:33:30,738 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:33:32,810 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:34:41,816 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:35:41,527 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:48:59,220 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:49:01,274 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:53:58,234 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:54:06,690 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:54:32,825 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:54:55,893 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:54:57,961 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:55:06,755 | ERROR | app.main | ❌ Ошибка при сохранении контакта: 'category' is an invalid keyword argument for ContactRequest
+2026-06-22 06:56:59,261 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:57:13,315 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:57:15,531 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:57:19,580 | INFO | app.main | ✅ Контакт успешно сохранен: ID=1
+2026-06-22 06:58:51,325 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:59:04,245 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:59:30,884 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:59:54,356 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 06:59:56,712 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 07:00:01,566 | INFO | root | ✅ Контакт создан: ID=1
+2026-06-22 07:07:43,973 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 07:07:48,520 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 07:10:33,625 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 07:10:35,782 | INFO | app.services.contact_service | AI ключ загружен успешно.
+2026-06-22 07:11:50,071 | INFO | app.services.ai_service | AI Analysis: Category=bug, Message length=40

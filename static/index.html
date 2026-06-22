@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Contact Service UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; }
+        .spinner { display: none; }
+    </style>
+</head>
+<body class="bg-gray-100 p-8">
+    <div class="max-w-5xl mx-auto bg-white p-8 rounded-xl shadow-xl">
+        <h1 class="text-3xl font-bold text-gray-800 mb-6 border-b pb-4">
+             Система обработки обращений (MVP)
+        </h1>
+
+        <!-- Форма -->
+        <div class="mb-10 p-6 bg-gray-50 rounded-lg border">
+            <h2 class="text-xl font-semibold mb-4">Новое обращение</h2>
+            <input id="name" type="text" placeholder="Имя клиента" class="w-full p-2 border rounded mb-2" />
+            <textarea id="message" rows="3" placeholder="Текст сообщения" class="w-full p-2 border rounded mb-2"></textarea>
+            <button onclick="sendContact()" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+                Отправить на анализ
+            </button>
+            <div id="status" class="mt-2 text-sm"></div>
+        </div>
+
+        <!-- Таблица -->
+        <h2 class="text-xl font-semibold mb-4">История обращений</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full border-collapse border border-gray-300 text-left">
+                <thead>
+                    <tr class="bg-gray-200">
+                        <th class="border px-4 py-3">ID</th>
+                        <th class="border px-4 py-3">Имя</th>
+                        <th class="border px-4 py-3">Сообщение</th>
+                        <th class="border px-4 py-3">Категория (AI)</th>
+                        <th class="border px-4 py-3">Статус</th>
+                    </tr>
+                </thead>
+                <tbody id="contacts-table"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+    const API_URL = 'http://127.0.0.1:8000';
+
+    async function loadContacts() {
+    try {
+        const res = await fetch(`${API_URL}/api/contacts`, {
+            method: 'GET',
+            headers: {'Cache-Control': 'no-store'}
+        });
+
+        if (!res.ok) throw new Error('Ошибка сети: ' + res.status);
+
+        const contacts = await res.json();
+        const tbody = document.getElementById('contacts-table');
+        tbody.innerHTML = '';
+
+        contacts.forEach(c => {
+            const id = c.id ?? '—';
+            const name = c.name ?? 'Аноним';
+            const message = c.message ?? c.text ?? 'Нет сообщения';
+            const category = c.ai_category ?? c.category ?? 'Не определено';
+
+            const isDone = c.ai_analysis_done ?? false;
+            const statusText = isDone ? '✅ Готово' : '⏳ В обработке';
+            const statusColor = isDone ? 'text-green-600' : 'text-yellow-600';
+
+            tbody.innerHTML += `
+                <tr class="hover:bg-gray-50">
+                    <td class="border px-4 py-3 font-mono text-sm">${id}</td>
+                    <td class="border px-4 py-3 font-medium">${name}</td>
+                    <td class="border px-4 py-3 text-sm max-w-xs truncate">${message}</td>
+                    <td class="border px-4 py-3 font-bold">${category}</td>
+                    <td class="border px-4 py-3 ${statusColor}">${statusText}</td>
+                </tr>`;
+        });
+    } catch (e) {
+        console.error('Ошибка загрузки контактов:', e);
+        document.getElementById('status').innerText = 'Ошибка соединения с API. Проверьте консоль (F12).';
+        document.getElementById('status').style.color = 'red';
+    }
+}
+
+    async function sendContact() {
+        const name = document.getElementById('name').value;
+        const message = document.getElementById('message').value;
+        const statusDiv = document.getElementById('status');
+
+        if (!name || !message) {
+            statusDiv.innerText = 'Заполните все поля!';
+            statusDiv.style.color = 'red';
+            return;
+        }
+
+        statusDiv.innerText = 'Отправка...';
+        statusDiv.style.color = 'blue';
+
+        try {
+            // Здесь тоже сработает подстановка переменной
+            await fetch(`${API_URL}/api/contact`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name, message})
+            });
+
+            statusDiv.innerText = 'Успешно! Контакт добавлен и проанализирован.';
+            statusDiv.style.color = 'green';
+            document.getElementById('name').value = '';
+            document.getElementById('message').value = '';
+            loadContacts(); // Обновить таблицу
+        } catch (e) {
+            console.error('Ошибка отправки:', e);
+            statusDiv.innerText = 'Ошибка сети. Проверьте, запущен ли сервер.';
+            statusDiv.style.color = 'red';
+        }
+    }
+
+    // Запуск при загрузке страницы
+    loadContacts();
+</script>
+
+</body>
+</html>
